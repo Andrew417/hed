@@ -12,7 +12,7 @@ class LocalHelper {
     pref = await SharedPreferences.getInstance();
   }
 
-  static setUserData(UserData? userData) async {
+  static Future<void> setUserData(UserData? userData) async {
     if (userData == null) return;
     var objectJson = userData.toJson();
     var userDataString = jsonEncode(objectJson);

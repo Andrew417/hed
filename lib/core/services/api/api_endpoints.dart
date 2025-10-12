@@ -10,6 +10,11 @@ class ApiEndpoints {
   // home
   static const String productsBestSeller = '/products-bestseller';
   static const String productsNewArrival = '/products-new-arrivals';
-  static const String allProducts = '/products'; // may be it needs page
+  static const String allProducts = '/products';
   static const String sliders = '/sliders';
+
+  //wishlist
+  static const String wishList = '/wishlist';
+  static const String addToWishlist = '/add-to-wishlist';
+  static const String removeFromWishlist = '/remove-from-wishlist';
 }

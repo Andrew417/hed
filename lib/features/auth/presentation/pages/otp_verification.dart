@@ -37,7 +37,7 @@ class _OtpVerificationState extends State<OtpVerification> {
     var cubit = context.read<AuthCubit>();
     if (state is AuthSuccessState) {
       pop(context);
-      pushTo(context, Routes.createNewPass, cubit.otpController.text);
+      pushTo(context, Routes.createNewPass, extra: cubit.otpController.text);
     } else if (state is AuthErrorState) {
       pop(context);
       showMyDialog(context, state.error);

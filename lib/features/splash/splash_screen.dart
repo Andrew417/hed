@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bookia/core/constants/app_images.dart';
 import 'package:bookia/core/routes/navigation.dart';
 import 'package:bookia/core/routes/routes.dart';
@@ -18,6 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     Future.delayed(const Duration(seconds: 3), () {
+      log(LocalHelper.getUserData()?.token ?? 'No token found');
       var userData = LocalHelper.getUserData();
       if (userData != null) {
         pushWithReplacement(context, Routes.main);

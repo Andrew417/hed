@@ -21,10 +21,10 @@ class HomeCubit extends Cubit<HomeStates> {
 
     try {
       var res = await Future.wait([
-        HomeRepo.getSliders(), 
-        HomeRepo.getBestSellers(), 
-        HomeRepo.getNewArrivals(), 
-        HomeRepo.getAllProducts(), 
+        HomeRepo.getSliders(),
+        HomeRepo.getBestSellers(),
+        HomeRepo.getNewArrivals(),
+        HomeRepo.getAllProducts(),
       ]);
 
       sliders = (res[0] as SlidesResponse).data?.sliders ?? [];

@@ -5,7 +5,7 @@ import 'package:lottie/lottie.dart';
 
 enum DialogType { error, success, warning }
 
-showMyDialog(
+void showMyDialog(
   BuildContext context,
   String message, {
   DialogType type = DialogType.error,
@@ -25,7 +25,7 @@ showMyDialog(
   );
 }
 
-showLoadingDialog(BuildContext context) {
+void showLoadingDialog(BuildContext context) {
   showDialog(
     context: context,
     barrierDismissible: false,

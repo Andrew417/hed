@@ -5,7 +5,8 @@ import 'package:bookia/features/auth/presentation/pages/login.dart';
 import 'package:bookia/features/auth/presentation/pages/otp_verification.dart';
 import 'package:bookia/features/auth/presentation/pages/register.dart';
 import 'package:bookia/features/auth/presentation/pages/success_page.dart';
-import 'package:bookia/features/BookDetails/book_description_screen.dart';
+import 'package:bookia/features/home/data/models/book_product_response/product.dart';
+import 'package:bookia/features/home/presentation/BookDetails/pages/book_description_screen.dart';
 import 'package:bookia/features/main/main_screen.dart';
 import 'package:bookia/features/mycart/presentation/pages/order_screen.dart';
 import 'package:bookia/features/mycart/presentation/pages/success_page.dart';
@@ -77,7 +78,8 @@ class Routes {
       GoRoute(path: main, builder: (context, state) => MainScreen()),
       GoRoute(
         path: bookDescription,
-        builder: (context, state) => BookDescriptionScreen(),
+        builder: (context, state) =>
+            BookDescriptionScreen(product: state.extra as Product),
       ),
       GoRoute(path: wishList, builder: (context, state) => WishlistScreen()),
       GoRoute(path: orderScreen, builder: (context, state) => OrderScreen()),

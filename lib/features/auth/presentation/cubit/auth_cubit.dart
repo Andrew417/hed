@@ -16,7 +16,7 @@ class AuthCubit extends Cubit<AuthState> {
   var passwordConfirmationController = TextEditingController();
   var otpController = TextEditingController();
 
-  login() async {
+  Future<void> login() async {
     emit(AuthLoadingState());
 
     var params = AuthParams(
@@ -32,7 +32,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  register() async {
+  Future<void> register() async {
     emit(AuthLoadingState());
 
     var params = AuthParams(
@@ -50,7 +50,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  forgetPassword() async {
+  Future<void> forgetPassword() async {
     var params = AuthParams(email: emailController.text);
 
     var response = await AuthRepo.forgetPassword(params);
@@ -62,7 +62,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  otpVerification() async {
+  Future<void> otpVerification() async {
     emit(AuthLoadingState());
 
     var params = OtpVerifyParams(
@@ -79,7 +79,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  resetPassword() async {
+  Future<void> resetPassword() async {
     emit(AuthLoadingState());
 
     var params = ResetPasswordParams(

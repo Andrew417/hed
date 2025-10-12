@@ -38,6 +38,12 @@ class AppBarWithBack extends StatelessWidget implements PreferredSizeWidget {
             ),
         ],
       ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 12),
+          child: actionWidget ?? const SizedBox(),
+        ),
+      ],
     );
   }
 

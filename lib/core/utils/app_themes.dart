@@ -4,7 +4,7 @@ import 'package:bookia/core/utils/text_styles.dart';
 import 'package:flutter/material.dart';
 
 class AppThemes {
-  static get lightTheme => ThemeData(
+  static ThemeData get lightTheme => ThemeData(
     scaffoldBackgroundColor: AppColors.white,
     appBarTheme: AppBarTheme(
       backgroundColor: AppColors.white,

@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 class DioProvider {
   static late Dio dio;
 
-  static init() {
+  static void init() {
     dio = Dio(BaseOptions(baseUrl: ApiEndpoints.baseUrl));
   }
 

@@ -4,6 +4,7 @@ import 'package:bookia/core/routes/routes.dart';
 import 'package:bookia/core/utils/app_colors.dart';
 import 'package:bookia/core/utils/text_styles.dart';
 import 'package:bookia/features/home/data/models/book_product_response/product.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -17,7 +18,7 @@ class BookCardUI extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        pushTo(context, Routes.bookDescription);
+        pushTo(context, Routes.bookDescription, extra: product);
       },
       child: Container(
         width: 185,
@@ -30,12 +31,15 @@ class BookCardUI extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(10),
-                child: Image.network(
-                  product.image ?? '',
-                  fit: BoxFit.cover,
-                  width: double.infinity,
+              child: Hero(
+                tag: product.key ?? '',
+                child: ClipRRect(
+                  borderRadius: BorderRadiusGeometry.circular(10),
+                  child: CachedNetworkImage(
+                    imageUrl: product.image ?? '',
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
                 ),
               ),
             ),
